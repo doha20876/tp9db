@@ -1,0 +1,45 @@
+CREATE DATABASE IF NOT EXISTS universite;
+USE universite;
+
+CREATE TABLE ETUDIANT (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE
+);
+
+CREATE TABLE PROFESSEUR (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE COURS (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titre VARCHAR(100) NOT NULL,
+    credits INT DEFAULT 3
+);
+
+CREATE TABLE INSCRIPTION (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    etudiant_id INT,
+    cours_id INT,
+    FOREIGN KEY (etudiant_id) REFERENCES ETUDIANT(id),
+    FOREIGN KEY (cours_id) REFERENCES COURS(id)
+);
+INSERT INTO ETUDIANT (nom, email) VALUES
+('Ali', 'ali@gmail.com'),
+('Sara', 'sara@gmail.com');
+
+INSERT INTO PROFESSEUR (nom) VALUES
+('Prof Ahmed'),
+('Prof Nadia');
+
+INSERT INTO COURS (titre, credits) VALUES
+('Programmation Python', 3),
+('Bases de données', 4);
+
+INSERT INTO INSCRIPTION (etudiant_id, cours_id) VALUES
+(1, 1),
+(2, 2);
+SELECT * FROM ETUDIANT;
+SELECT * FROM COURS;
+SELECT * FROM INSCRIPTION;
